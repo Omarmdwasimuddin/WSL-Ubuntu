@@ -149,6 +149,50 @@ code .
 
 ---
 
+## ৭. Project folder delete করা
+
+`rmdir` শুধু **খালি** folder delete করতে পারে। `vault-demo-app`-এর মতো folder-এর ভেতরে file থাকলে তা কাজ করবে না।
+
+### ধাপ ১: ভেতরে কী আছে দেখো
+
+`.env`, `.git`-এর মতো hidden file সহ:
+
+```bash
+ls -la vault-demo-app
+```
+
+### ধাপ ২: `.git` থাকলে কাজ বাকি আছে কিনা দেখো
+
+```bash
+cd vault-demo-app
+git status                                    # uncommitted changes
+git log --branches --not --remotes --oneline  # unpushed commits
+git stash list                                # stash করা কাজ
+cd ..
+```
+
+### ধাপ ৩: `.env` backup রাখো
+
+`.env` file-এ দরকারি কোনো secret বা key থাকলে আগে backup নাও, কারণ এগুলো সাধারণত git-এ থাকে না।
+
+### ধাপ ৪: Delete করো
+
+সব ফেলে দেওয়ার মতো হলে পুরো folder delete করো:
+
+```bash
+rm -rf vault-demo-app
+```
+
+প্রতিটি file জিজ্ঞেস করে delete করতে চাইলে:
+
+```bash
+rm -ri vault-demo-app
+```
+
+> ⚠️ `rm -rf` কোনো confirmation চায় না, আর delete হওয়া file Trash-এ যায় না। Enter চাপার আগে folder-এর নামটি আবার মিলিয়ে নাও।
+
+---
+
 ## ⚠️ Backup সতর্কতা
 
 Ubuntu uninstall করলে বা `wsl --unregister` চালালে ভেতরের **সব file মুছে যাবে**। তাই:
